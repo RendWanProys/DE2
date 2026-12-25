@@ -24,10 +24,8 @@ namespace DE
             label4.Text = "Дата доставки: " + order.Datedelivery.ToString();
             using (User4smContext db = new User4smContext())
             {
-
-                string? image = db.Tovars.FirstOrDefault(p => p.Article == order.Article)!.Photo;
-                if (image != "")
-                    pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + image);
+                string? image = db.Tovars.FirstOrDefault(p => p.Article == order.Article)?.Photo;
+                pictureBox1.Image = ImageHelper.LoadProductImage(image);
             }
         }
 

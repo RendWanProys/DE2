@@ -22,8 +22,7 @@ namespace DE
             label3.Text = tovar.Descriptoin;
             label5.Text = tovar.Price.ToString();
             label7.Text = tovar.Quanity.ToString() + " " + tovar.Unit;
-            if (tovar.Photo != "")
-                pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + tovar.Photo);
+            pictureBox1.Image = ImageHelper.LoadProductImage(tovar.Photo);
             using (User4smContext db = new User4smContext())
             {
                 comboBox1.DataSource = db.PointTables.ToList();

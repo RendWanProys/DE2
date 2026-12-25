@@ -49,8 +49,7 @@ namespace DE
                 }
                 label7.Text = tovar.Quanity.ToString() + " " + tovar.Unit;
                 label9.Text = tovar.Price.ToString() + "%";
-                if (tovar.Photo != "")
-                    pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + tovar.Photo);
+                pictureBox1.Image = ImageHelper.LoadProductImage(tovar.Photo);
             }
             catch (Exception ex)
             {
